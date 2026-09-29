@@ -1,2 +1,10 @@
 .DS_Store
 tmp/
+node_modules/
+dist/
+.sites-runtime/
+.sites-checkout/
+.openai/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
