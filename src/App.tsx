@@ -3,9 +3,11 @@ import Projects from './Projects'
 import { projects } from './project-data'
 
 const EMAIL = 'fi.faizaalam@gmail.com'
+const PROJECT_EMAIL = `mailto:${EMAIL}?subject=Project%20inquiry`
 const LINKEDIN = 'https://www.linkedin.com/in/faiz3/'
 const WHATSAPP = 'https://wa.me/923057778957'
 const CALENDLY = 'https://calendly.com/faizaalam/30min'
+const UPWORK = 'https://www.upwork.com/freelancers/~01d6b44b564552d6da'
 
 function Logo() {
   return <span className="logo" aria-hidden="true">F</span>
@@ -36,30 +38,44 @@ export default function App() {
         <section className="hero">
           <div className="hero-title">
             <p className="label">Software engineer</p>
-            <h1>I build mobile, web, and AI products.</h1>
+            <h1>I build mobile apps and web platforms.</h1>
           </div>
           <div className="hero-detail">
-            <p className="intro">From first scope to production, I help teams ship reliable software.</p>
+            <p className="intro">I help teams launch new products and improve the ones they already run. You’ll work directly with me from scoping through launch.</p>
             <div className="hero-actions">
-              <a className="button hero-button" href={CALENDLY} target="_blank" rel="noreferrer">Book a consultation</a>
+              <a className="button hero-button" href="#contact">Discuss your project</a>
               {projects.length > 0 && <a className="button hero-projects" href="#projects">View projects</a>}
             </div>
           </div>
         </section>
 
-        <section className="about" id="about">
-          <p className="label">Working with me</p>
-          <p className="statement">Direct communication, sound engineering, and ownership from first decision to production.</p>
+        <section className="about" id="about" aria-labelledby="about-title">
+          <h2 className="label" id="about-title">Working with me</h2>
+          <div>
+            <p className="statement">Know what’s ready and what needs your input.</p>
+            <p className="about-detail">I’ll keep you up to date on what’s done, what’s next, and where I need a decision. If something changes the scope or timeline, we’ll look at the options together before moving ahead.</p>
+          </div>
         </section>
 
-        <section className="services" id="services">
-          <p className="label">Services</p>
-          <h2 className="section-title">What I build.</h2>
+        <section className="services" id="services" aria-labelledby="services-title">
+          <h2 className="section-title" id="services-title">What I can build for you.</h2>
           <div className="service-list">
-            <article><span>01</span><div><h3>Mobile apps</h3><p>Cross-platform products for iOS and Android.</p></div></article>
-            <article><span>02</span><div><h3>Web & SaaS</h3><p>Customer-facing platforms built to grow.</p></div></article>
-            <article><span>03</span><div><h3>Internal systems</h3><p>Better workflows, visibility, and control.</p></div></article>
-            <article><span>04</span><div><h3>AI integration</h3><p>Useful automation inside real products.</p></div></article>
+            <article>
+              <h3>Mobile apps</h3>
+              <p>Build a new iOS and Android app with Flutter or improve an existing one. I can help with onboarding, in-app purchases, and app store releases.</p>
+            </article>
+            <article>
+              <h3>Web &amp; SaaS</h3>
+              <p>Give customers a place to sign up, use your product, and manage their subscription. I build web apps and portals with accounts, payments, and billing.</p>
+            </article>
+            <article>
+              <h3>Internal tools</h3>
+              <p>Replace spreadsheet handoffs with an admin portal, approval workflow, or dashboard that gives your team the information it needs in one place.</p>
+            </article>
+            <article>
+              <h3>AI integration</h3>
+              <p>Add AI to a specific workflow, such as searching a knowledge base or summarizing documents, with a review step where accuracy matters.</p>
+            </article>
           </div>
         </section>
 
@@ -83,10 +99,14 @@ export default function App() {
           </ol>
         </section>
 
-        <section className="cta">
-          <p className="label">Start a project</p>
-          <h2>Ready to build?</h2>
-          <a className="button button-white" href={CALENDLY} target="_blank" rel="noreferrer">Book a consultation</a>
+        <section className="cta" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Let’s discuss your project.</h2>
+          <p className="contact-intro">Tell me what you’re building, where things stand, and when you’d like to launch.</p>
+          <div className="contact-actions">
+            <a className="button button-white" href={CALENDLY} target="_blank" rel="noreferrer">Book a consultation</a>
+            <a className="button contact-secondary" href={PROJECT_EMAIL}>Email me about your project</a>
+            <a className="button contact-secondary" href={UPWORK} target="_blank" rel="noreferrer">Hire me on Upwork</a>
+          </div>
         </section>
       </main>
 
@@ -101,6 +121,7 @@ export default function App() {
             <div className="footer-links">
               <a href={`mailto:${EMAIL}`}>Email</a>
               <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a href={UPWORK} target="_blank" rel="noreferrer">Upwork</a>
               <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </section>

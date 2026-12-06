@@ -17,6 +17,7 @@ function StoreLink({ store, href }: { store: 'apple' | 'google'; href: string })
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const featured = projects.find(project => project.caseStudy)
 
   useEffect(() => {
     if (!selected) return
@@ -35,10 +36,25 @@ export default function Projects() {
 
   return (
     <section className="projects" id="projects" aria-labelledby="projects-title">
-      <p className="label">Selected work</p>
-      <h2 id="projects-title">A few things I’ve worked on.</h2>
+      <h2 id="projects-title">Selected work.</h2>
+      {featured?.caseStudy && (
+        <article className="featured-project" aria-labelledby="featured-title">
+          <div className="featured-copy">
+            <p className="label">{featured.category}</p>
+            <h3 id="featured-title">{featured.name}</h3>
+            <p>{featured.caseStudy.challenge}</p>
+            <p>{featured.caseStudy.result}</p>
+            <button className="button button-dark" onClick={() => setSelected(featured)} aria-label={`View ${featured.name} project details`} aria-haspopup="dialog">View project</button>
+          </div>
+          <div className="featured-previews">
+            {featured.screenshots.slice(0, 2).map(screenshot => (
+              <img key={screenshot.src} src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </article>
+      )}
       <div className="project-grid">
-        {projects.map(project => (
+        {projects.filter(project => project !== featured).map(project => (
           <button key={project.id} className="project-card" data-project={project.id} onClick={() => setSelected(project)} aria-label={`View ${project.name} project details`} aria-haspopup="dialog">
             <span className="project-previews">
               {project.screenshots.slice(0, 2).map(screenshot => (

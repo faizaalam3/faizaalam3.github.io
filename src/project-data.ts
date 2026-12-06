@@ -5,6 +5,7 @@ export type Project = {
   description: string
   role: string
   contribution: string
+  caseStudy?: { challenge: string; result: string }
   logo: string
   screenshots: [Screenshot, Screenshot, ...Screenshot[]]
   website?: string
@@ -25,6 +26,10 @@ export const projects: Project[] = [
     description: 'SnapBudd delivers click-and-collect orders and purchases from local shops in Norway.',
     role: 'Flutter development for the customer ordering and shopping experience.',
     contribution: 'I updated the customer dashboard, delivery form, and shop browsing. I also kept the dashboard’s scroll position stable while order and cart data refreshed.',
+    caseStudy: {
+      challenge: 'Customers needed to arrange delivery for an order they’d already placed or buy directly from a local shop.',
+      result: 'I built separate paths for those two jobs. The customer home now links directly to the delivery form and shop directory, and the form shows which details are still missing before an order can be placed.',
+    },
     logo: '/projects/snapbudd/icon.webp',
     appStore: 'https://apps.apple.com/no/app/snapbudd/id6753947334',
     playStore: 'https://play.google.com/store/apps/details?id=com.snapbudd.app',
