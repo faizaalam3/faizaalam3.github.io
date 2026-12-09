@@ -1,16 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects, type Project } from './project-data'
+import appStoreBadge from './assets/app-store.svg'
+import googlePlayBadge from './assets/google-play.png'
 
-function StoreLink({ store, href }: { store: 'apple' | 'google'; href: string }) {
+function ProjectLinks({ project }: { project: Project }) {
   return (
-    <a className="store-link" href={href} target="_blank" rel="noreferrer">
-      {store === 'apple' ? (
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 12.5c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.5.8-3.2.8-.6 0-1.6-.8-2.6-.8-1.4 0-2.8.9-3.5 2.1-1.5 2.6-.4 6.5 1 8.6.7 1 1.5 2.1 2.6 2.1 1.1-.1 1.5-.7 2.8-.7 1.3 0 1.7.7 2.9.7 1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.4 1.2-2.4-.1 0-2.6-1-2.6-3.4ZM15 6.1c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2-.5 2.7-1.4Z" /></svg>
-      ) : (
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#55c2ff" d="M4 3 14 12 4 21Z"/><path fill="#6ee69b" d="m4 3 13 7-3 2Z"/><path fill="#ffcf54" d="m17 10 4 2-4 2-3-2Z"/><path fill="#ff7777" d="M4 21 14 12l3 2Z"/></svg>
+    <div className="project-links" role="group" aria-label={`${project.name} external links`}>
+      {project.website && <a className="project-website" href={project.website} target="_blank" rel="noreferrer">Visit website</a>}
+      {project.appStore && (
+        <a className="store-badge" href={project.appStore} target="_blank" rel="noreferrer">
+          <img src={appStoreBadge} alt={`Download ${project.name} on the App Store`} width={120} height={40} />
+        </a>
       )}
-      <span><small>{store === 'apple' ? 'Download on the' : 'GET IT ON'}</small><strong>{store === 'apple' ? 'App Store' : 'Google Play'}</strong></span>
-    </a>
+      {project.playStore && (
+        <a className="store-badge store-badge--google" href={project.playStore} target="_blank" rel="noreferrer">
+          <img src={googlePlayBadge} alt={`Get ${project.name} on Google Play`} width={155} height={60} />
+        </a>
+      )}
+    </div>
   )
 }
 
@@ -35,19 +42,23 @@ export default function Projects() {
   if (projects.length === 0) return null
 
   return (
-    <section className="projects" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected work.</h2>
+    <section className="projects shell" id="projects" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">Selected work</h2>
+        <p>See what I contributed to each app and try the products for yourself.</p>
+      </div>
       {featured?.caseStudy && (
         <article className="featured-project" aria-labelledby="featured-title">
           <div className="featured-copy">
-            <p className="label">{featured.category}</p>
+            <img className="project-icon" src={featured.logo} alt="" width={48} height={48} loading="lazy" />
+            <p className="eyebrow">{featured.category}</p>
             <h3 id="featured-title">{featured.name}</h3>
-            <p>{featured.caseStudy.challenge}</p>
-            <p>{featured.caseStudy.result}</p>
-            <button className="button button-dark" onClick={() => setSelected(featured)} aria-label={`View ${featured.name} project details`} aria-haspopup="dialog">View project</button>
+            <p>{featured.summary}</p>
+            <button className="button button-dark" onClick={() => setSelected(featured)} aria-label={`Read the ${featured.name} case study`} aria-haspopup="dialog">Read the case study</button>
+            <ProjectLinks project={featured} />
           </div>
-          <div className="featured-previews">
-            {featured.screenshots.slice(0, 2).map(screenshot => (
+          <div className="project-art featured-art">
+            {[featured.screenshots[1], featured.screenshots[0]].map(screenshot => (
               <img key={screenshot.src} src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" />
             ))}
           </div>
@@ -55,18 +66,25 @@ export default function Projects() {
       )}
       <div className="project-grid">
         {projects.filter(project => project !== featured).map(project => (
-          <button key={project.id} className="project-card" data-project={project.id} onClick={() => setSelected(project)} aria-label={`View ${project.name} project details`} aria-haspopup="dialog">
-            <span className="project-previews">
+          <article className="project-card" key={project.id} data-project={project.id}>
+            <div className="project-art">
               {project.screenshots.slice(0, 2).map(screenshot => (
-                <img key={screenshot.src} src={screenshot.src} alt="" loading="lazy" decoding="async" />
+                <img key={screenshot.src} src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" />
               ))}
-            </span>
-            <span className="project-card-footer">
-              <img className="project-icon" src={project.logo} alt="" width={44} height={44} loading="lazy" />
-              <span><strong>{project.name}</strong><small>{project.category}</small></span>
-              <span className="project-open" aria-hidden="true">View</span>
-            </span>
-          </button>
+            </div>
+            <div className="project-card-body">
+              <div className="project-card-heading">
+                <img className="project-icon" src={project.logo} alt="" width={44} height={44} loading="lazy" />
+                <div>
+                  <p className="eyebrow">{project.category}</p>
+                  <h3>{project.name}</h3>
+                </div>
+              </div>
+              <p>{project.summary}</p>
+              <button className="text-button" onClick={() => setSelected(project)} aria-label={`View ${project.name} project details`} aria-haspopup="dialog">View project</button>
+              <ProjectLinks project={project} />
+            </div>
+          </article>
         ))}
       </div>
       <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description" onClose={() => setSelected(null)} onClick={event => {
@@ -80,7 +98,7 @@ export default function Projects() {
             <div className="project-detail-heading">
               <img className="project-icon" src={selected.logo} alt="" width={56} height={56} />
               <div>
-                <p className="label">{selected.category}</p>
+                <p className="eyebrow">{selected.category}</p>
                 <h3 id="project-dialog-title">{selected.name}</h3>
               </div>
             </div>
@@ -95,12 +113,19 @@ export default function Projects() {
                 <dd>{selected.contribution}</dd>
               </div>
             </dl>
-            <div className="project-links">
-              {selected.website ? <a className="button button-dark" href={selected.website} target="_blank" rel="noreferrer">Visit website</a> : <>
-                {selected.appStore && <StoreLink store="apple" href={selected.appStore} />}
-                {selected.playStore && <StoreLink store="google" href={selected.playStore} />}
-              </>}
-            </div>
+            {selected.caseStudy && (
+              <div className="case-study">
+                <section>
+                  <h4>The challenge</h4>
+                  <p>{selected.caseStudy.challenge}</p>
+                </section>
+                <section>
+                  <h4>What changed</h4>
+                  <p>{selected.caseStudy.result}</p>
+                </section>
+              </div>
+            )}
+            <ProjectLinks project={selected} />
             <ul className="project-gallery" aria-label={`${selected.name} screenshots`}>
               {selected.screenshots.map(screenshot => (
                 <li key={screenshot.src}>

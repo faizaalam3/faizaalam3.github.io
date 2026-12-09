@@ -5,6 +5,7 @@ export type Project = {
   description: string
   role: string
   contribution: string
+  summary: string
   caseStudy?: { challenge: string; result: string }
   logo: string
   screenshots: [Screenshot, Screenshot, ...Screenshot[]]
@@ -26,6 +27,7 @@ export const projects: Project[] = [
     description: 'SnapBudd delivers click-and-collect orders and purchases from local shops in Norway.',
     role: 'Flutter development for the customer ordering and shopping experience.',
     contribution: 'I updated the customer dashboard, delivery form, and shop browsing. I also kept the dashboard’s scroll position stable while order and cart data refreshed.',
+    summary: 'I built separate paths for booking a delivery and shopping directly from local stores in Norway.',
     caseStudy: {
       challenge: 'Customers needed to arrange delivery for an order they’d already placed or buy directly from a local shop.',
       result: 'I built separate paths for those two jobs. The customer home now links directly to the delivery form and shop directory, and the form shows which details are still missing before an order can be placed.',
@@ -46,6 +48,7 @@ export const projects: Project[] = [
     category: 'Event discovery',
     description: 'FOMO helps people discover festivals, club nights, and concerts in the northern Netherlands.',
     role: 'Flutter development for event discovery and map browsing.',
+    summary: 'I worked on the calendar and map for finding nightlife and live music in the northern Netherlands.',
     contribution: 'I worked on the event calendar and interactive map, added a view for exploring nightlife venues, and fixed how event dates display across time zones.',
     logo: '/projects/fomo/icon.webp',
     appStore: 'https://apps.apple.com/nl/app/fomodeapp/id6758044479',
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     category: 'Fitness and nutrition',
     description: 'Lets Get Fit brings guided home workouts, weekly training plans, recipes, and nutrition tracking into one app.',
     role: 'Flutter development for workout playback and member engagement.',
+    summary: 'I added workout streaks and a leaderboard, and enabled Android users to cast workouts to a TV.',
     contribution: 'I added workout streaks and a leaderboard to help members follow their weekly progress, and set up Android casting so they can follow workouts on a TV.',
     logo: '/projects/lets-get-fit/icon.webp',
     appStore: 'https://apps.apple.com/gb/app/lets-get-fit/id6444068128',
