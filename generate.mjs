@@ -13,6 +13,8 @@ for (const {path,title,description,image,html} of pages) {
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:site_name" content="Faiz Aalam">
     <meta property="og:url" content="${url}">
     <meta property="og:image" content="${host+image}">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>`

@@ -7,7 +7,7 @@ export const pages = [undefined, ...projects].map(app => {
   return {
     path,
     title: app ? `${app.name} | Flutter development by Faiz Aalam` : 'Faiz Aalam | Flutter & Mobile App Developer in Pakistan',
-    description: app?.summary ?? 'Hire Faiz Aalam for Flutter development, iOS and Android apps, and web portals. Based in Pakistan, available worldwide for freelance projects and startup roles.',
+    description: app?.summary ?? 'Try an interactive delivery demo and explore iOS and Android apps by Faiz Aalam, a Flutter developer in Pakistan available for freelance work and remote roles.',
     image: (app ?? projects[0]).screenshots[0].src,
     html: renderToString(<App path={path}/>)
   }
