@@ -12,3 +12,12 @@ export const pages = [undefined, ...projects].map(app => {
     html: renderToString(<App path={path}/>)
   }
 })
+
+pages.push({
+  path:'/hire/',
+  title:'Hire Faiz Aalam | Remote Flutter & Mobile Software Engineer',
+  description:'Explore Flutter engineering decisions across delivery, fitness and event apps. See shipped work and discuss a remote role.',
+  image:'/engineering.jpg',
+  html: renderToString(<App path="/hire/"/>)
+})
+pages[0].image = '/engineering.jpg'

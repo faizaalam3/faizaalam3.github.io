@@ -1,3 +1,4 @@
+import { Brief, Dispatch, Profile } from './Experience'
 import { useEffect, useState } from 'react'
 import Projects, { ProjectLinks } from './Projects'
 import { projects, type Project } from './project-data'
@@ -66,6 +67,8 @@ function Study({app}: {app: Project}) {
       <p>{app.description}</p>
       <h2>My Flutter work</h2><p>{app.contribution}</p>
       {app.caseStudy && <><h2>Designing the flow</h2><p>{app.caseStudy.result}</p></>}
+      <h2>Engineering detail</h2>
+      <p>{app.id === 'snapbudd' ? 'An order update can arrive while someone is browsing shops. Preserving the scroll position during a refresh keeps the same shop in view.' : app.id === 'fomo' ? 'A concert just after midnight can land on the wrong calendar day when a phone changes time zones. I worked on date handling so visitors could plan around the local event date.' : 'A member can finish a workout on a TV and check their progress on a phone. My work spanned Android casting, workout streaks and the leaderboard.'}</p>
       <ProjectLinks project={app}/>
       <div className="actions"><a className="button button-dark" href="#contact">Discuss a similar project</a></div>
     </div>
@@ -75,18 +78,20 @@ function Study({app}: {app: Project}) {
 
 function Hero() {
   return (
-    <section className="hero shell" aria-labelledby="hero-title">
+    <section className="intro" aria-labelledby="hero-title"><div className="shell hero">
       <div className="hero-copy">
-        <p className="eyebrow">Available for freelance &amp; startup roles</p>
-        <h1 id="hero-title">Flutter developer <span>for startups.</span></h1>
-        <p className="hero-intro">I’m Faiz Aalam, a mobile app developer based in Pakistan. I work with teams worldwide to launch iOS and Android apps, fix issues in production, and build the web tools behind them.</p>
+        <p className="eyebrow">Faiz Aalam　/　Flutter developer</p>
+        <h1 id="hero-title">I build both sides <span>of the app.</span></h1>
+        <p className="hero-intro">The checkout your customer taps. The dashboard your team runs. The payments and tracking that connect them.</p>
+        <p className="credentials">iOS and Android apps · Based in Pakistan · Available worldwide</p>
         <div className="actions">
-          <a className="button button-dark" href={CALENDLY} target="_blank" rel="noreferrer">Book a 30-min call ↗</a>
-          <a className="button button-outline" href="/#projects">See my work ↓</a>
+          <a className="button button-white" href="#brief">Plan a project ↓</a>
+          <a className="button button-outline" href="/hire/">Hiring? Meet me ↗</a>
         </div>
-        <p className="direct">Prefer to write? <a href={PROJECT_EMAIL}>{EMAIL}</a> · <a href={WHATSAPP}>WhatsApp</a></p>
+        <p className="direct"><a href={PROJECT_EMAIL}>{EMAIL}</a>　<a href={WHATSAPP}>WhatsApp ↗</a></p>
       </div>
-      <Preview />
+      <Dispatch />
+    </div>
     </section>
   )
 }
@@ -105,16 +110,17 @@ export default function App({ path }: { path: string }) {
         <Identity />
         <nav aria-label="Primary">
           <a href="/#projects">Work</a>
-          <a href="/#services">Services</a>
-          <a href="/#about">Process</a>
+          <a href="/#brief">Start a project</a>
+          <a href="/hire/">Hire me</a>
         </nav>
         <a className="button button-dark header-contact" href={CALENDLY} target="_blank" rel="noreferrer">Book a call</a>
       </header>
 
       <main id="content">
-        {app ? <Study app={app}/> : <>
+        {path === '/hire/' ? <Profile/> : app ? <Study app={app}/> : <>
         <Hero />
         <Projects />
+        <Brief email={EMAIL} phone={WHATSAPP}/>
 
         <section className="services shell" id="services" aria-labelledby="services-title">
           <div className="section-heading">
@@ -180,12 +186,13 @@ export default function App({ path }: { path: string }) {
         <nav className="footer-links" aria-labelledby="footer-explore">
           <h2 id="footer-explore">Explore</h2>
           <a href="/#projects">Selected work</a>
-          <a href="/#services">Services</a>
+          <a href="/#brief">Start a project</a>
           <a href="/#about">How I work</a>
         </nav>
         <nav className="footer-links" aria-labelledby="footer-contact">
           <h2 id="footer-contact">Contact</h2>
           <a href={PROJECT_EMAIL}>Email</a>
+          <a href="https://github.com/faizaalam3">GitHub</a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={UPWORK} target="_blank" rel="noreferrer">Upwork</a>
           <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>

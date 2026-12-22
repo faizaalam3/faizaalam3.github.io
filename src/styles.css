@@ -412,3 +412,49 @@ img { display: block; }
 .stage .device:hover {transform:rotateY(0) scale(1.03)}
 }
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.intro {
+  background:radial-gradient(ellipse at 82% 65%,#1f4c47,transparent 55%),#0e1d22;
+  color:#fff;
+  --accent:#c0f779;
+  --muted:#c9d5d5;
+  --ink:#101e23
+}
+.intro h1 span,.intro .hero-copy .eyebrow {color:#c0f779}
+.intro .button-white {background:#c0f779;color:#101e23}
+.intro .button-outline:hover {color:#101e23}
+.intro .button:hover {background:white}
+.intro .credentials {font-size:.9rem;margin-top:24px;color:#c9d5d5}
+.intro .hero {padding-block:clamp(42px,6vw,100px)}
+.intro .direct {color:#e0eded}
+.dispatch {
+  border:1px solid #ffffff38;background:#14282f;box-shadow:0 24px 64px #020e174d;
+  border-radius:30px;overflow:hidden;--accent:#18544b
+}
+.demoBar {display:flex;justify-content:space-between;padding:20px 6%;letter-spacing:.1em;font:600 .75rem monospace;color:#c0f779}
+.dispatch svg {display:block;width:100%}
+.courier {offset-path:path('M79 151L165 123L149 71L264 34L290 115L383 85')}
+@media(prefers-reduced-motion:no-preference){.courier {transition:offset-distance 1s ease-in-out}}
+.ticket {background:#fff;color:#102027;margin:0 4%;padding:5%;border-radius:18px}
+.ticket h2 {margin:6px 0;font-size:clamp(1.35rem,2.1vw,2rem)}
+.ticket p {color:#475b61;font-size:.94rem}
+.ticket button {width:100%;margin-top:18px}
+.dispatch figcaption {padding:18px 7%;font-size:.9rem;color:#d1e1df;min-height:5.6em}
+.brief,.profile section {display:grid;grid-template-columns: .9fr 1.1fr;gap:6%;border-top:1px solid var(--line)}
+.brief,.profile {padding-block:clamp(48px,6vw,100px)}
+.brief h2 {font-size:clamp(2.4rem,4.6vw,4.5rem);margin:16px 0 30px}
+.brief button {display:flex;justify-content:space-between;width:100%;padding:18px;border:0;background:none;text-align:left;border-radius:12px;font-weight:650}
+.brief [aria-pressed=true] {background:#143931;color:white}
+.planner {background:#e2eee8;padding:clamp(20px,3vw,50px);border-radius:24px;min-width:0}
+.planner p+p {margin:10px 0}
+.planner>a {text-decoration:underline}
+.planner label {display:block;font-weight:650;margin:24px 0 8px}
+.planner textarea {font:inherit;border:1px solid #9bb5ac;border-radius:10px;width:100%;min-height:110px;padding:12px;resize:vertical}
+.profile h1 {font-size:clamp(3rem,8vw,7rem);margin:16px 0}
+.profile>p:not(.eyebrow) {max-width:62ch;font-size:1.18rem;margin-top:24px}
+.profile .actions {margin-bottom:48px}
+.profile section {padding-block:30px}
+.profile b {font-size:.88rem;color:var(--accent)}
+@media(max-width:800px){.brief,.profile section{grid-template-columns:1fr;gap:20px}}
+@media(max-width:420px){.intro .button {font-size:.81rem;padding-inline:12px}}
+.profile section a {margin-top:16px}

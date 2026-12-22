@@ -6,9 +6,9 @@ const template = await readFile('dist/index.html','utf8')
 for (const {path,title,description,image,html} of pages) {
   const url = host + path
   const person = {'@type':'Person', name:'Faiz Aalam', url:host+'/', jobTitle:'Flutter developer',
-    homeLocation:{'@type':'Country',name:'Pakistan'},sameAs:['https://www.linkedin.com/in/faiz3/','https://www.upwork.com/freelancers/~01d6b44b564552d6da']}
-  const schema = {'@context':'https://schema.org','@type':path==='/'?'ProfilePage':'WebPage',
-    url,name:title,description,...(path==='/'?{mainEntity:person}:{author:person})}
+    homeLocation:{'@type':'Country',name:'Pakistan'},sameAs:['https://github.com/faizaalam3','https://www.linkedin.com/in/faiz3/','https://www.upwork.com/freelancers/~01d6b44b564552d6da']}
+  const schema = {'@context':'https://schema.org','@type':!path.startsWith('/work/')?'ProfilePage':'WebPage',
+    url,name:title,description,...(!path.startsWith('/work/')?{mainEntity:person}:{author:person})}
   const head = `<link rel="canonical" href="${url}">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
