@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
-import Projects from './Projects'
-import { projects } from './project-data'
+import { useEffect, useState } from 'react'
+import Projects, { ProjectLinks } from './Projects'
+import { projects, type Project } from './project-data'
 
 const EMAIL = 'fi.faizaalam@gmail.com'
 const PROJECT_EMAIL = `mailto:${EMAIL}?subject=Project%20inquiry`
@@ -23,6 +23,7 @@ const process = [
 ]
 
 const questions = [
+  { question: 'Can you join our startup remotely?', answer: 'Yes. I’m based in Pakistan and open to remote startup roles. Send me your product link, the role you’re hiring for, and the hours you need us to overlap.' },
   { question: 'Can we start with a small project?', answer: 'Yes. We can start with one feature, a specific fix, or the smallest useful version of a new product.' },
   { question: 'How much will my project cost?', answer: 'Cost depends on the features, integrations, and the state of any existing code. We’ll discuss your budget and agree on what the work includes before you commit.' },
   { question: 'What happens on the first call?', answer: 'We’ll spend 30 minutes talking through what you want to build or improve, where the project stands, and what a first step could look like. A short description or a link to the existing app is enough to start.' },
@@ -30,41 +31,68 @@ const questions = [
 
 function Identity() {
   return (
-    <a className="identity" href="#top" aria-label="Faiz Aalam, home">
+    <a className="identity" href="/#top" aria-label="Faiz Aalam, home">
       <span className="logo" aria-hidden="true">F<span>.</span></span>
       <strong>Faiz Aalam</strong>
     </a>
   )
 }
 
+function Preview({ app }: { app?: Project }) {
+  const [index, choose] = useState(0)
+  const [screen, show] = useState(0)
+  const current = app ?? projects[index]
+  const shot = current.screenshots[screen]
+  const move = (step: number) => show((screen + step + current.screenshots.length) % current.screenshots.length)
+  return <figure className={`studio ${current.id}`}>
+    {!app && <div className="switcher">{projects.map((item,i) =>
+      <button key={item.id} aria-pressed={index === i} onClick={() => {choose(i); show(0)}}>{item.name}</button>)}</div>}
+    <div className="stage">
+      <button aria-label="Previous screen" onClick={() => move(-1)}>←</button>
+      <button className="device" onClick={() => move(1)} aria-label="Show next app screen">
+        <img key={shot.src} src={shot.src} alt={shot.alt} fetchPriority="high" />
+      </button>
+      <button aria-label="Next screen" onClick={() => move(1)}>→</button>
+    </div>
+    <figcaption aria-live="polite">0{screen+1} / 03　{current.name} · {shot.src.split('/').pop()?.split('.')[0]}</figcaption>
+  </figure>
+}
+
+function Study({app}: {app: Project}) {
+  return <article className="hero shell study">
+    <div>
+      <a className="eyebrow" href="/#projects">← All projects</a>
+      <h1>{app.name}</h1>
+      <p>{app.description}</p>
+      <h2>My Flutter work</h2><p>{app.contribution}</p>
+      {app.caseStudy && <><h2>Designing the flow</h2><p>{app.caseStudy.result}</p></>}
+      <ProjectLinks project={app}/>
+      <div className="actions"><a className="button button-dark" href="#contact">Discuss a similar project</a></div>
+    </div>
+    <Preview app={app}/>
+  </article>
+}
+
 function Hero() {
   return (
     <section className="hero shell" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow">Software engineer</p>
-        <h1 id="hero-title">Mobile apps and <span>web platforms</span></h1>
-        <p className="hero-intro">I’m Faiz Aalam. I help teams launch new products and improve existing apps. You’ll work directly with me from the first conversation through launch.</p>
+        <p className="eyebrow">Available for freelance &amp; startup roles</p>
+        <h1 id="hero-title">Flutter developer <span>for startups.</span></h1>
+        <p className="hero-intro">I’m Faiz Aalam, a mobile app developer based in Pakistan. I work with teams worldwide to launch iOS and Android apps, fix issues in production, and build the web tools behind them.</p>
         <div className="actions">
-          <a className="button button-dark" href="#contact">Discuss your project</a>
-          <a className="button button-outline" href="#projects">See shipped work</a>
+          <a className="button button-dark" href={CALENDLY} target="_blank" rel="noreferrer">Book a 30-min call ↗</a>
+          <a className="button button-outline" href="/#projects">See my work ↓</a>
         </div>
+        <p className="direct">Prefer to write? <a href={PROJECT_EMAIL}>{EMAIL}</a> · <a href={WHATSAPP}>WhatsApp</a></p>
       </div>
-      <figure className="hero-visual">
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-phones" aria-hidden="true">
-          {projects.map(project => (
-            <div className={`hero-phone hero-phone--${project.id}`} key={project.id}>
-              <img src={project.screenshots[0].src} alt="" fetchPriority={project.id === 'snapbudd' ? 'high' : 'auto'} />
-            </div>
-          ))}
-        </div>
-        <figcaption>SnapBudd <span>·</span> FOMO <span>·</span> Lets Get Fit</figcaption>
-      </figure>
+      <Preview />
     </section>
   )
 }
 
-export default function App() {
+export default function App({ path }: { path: string }) {
+  const app = projects.find(item => path === `/work/${item.id}/`)
   useEffect(() => {
     const sectionId = window.location.hash.slice(1)
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' })
@@ -76,14 +104,15 @@ export default function App() {
       <header className="header shell" id="top">
         <Identity />
         <nav aria-label="Primary">
-          <a href="#projects">Work</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
+          <a href="/#projects">Work</a>
+          <a href="/#services">Services</a>
+          <a href="/#about">Process</a>
         </nav>
         <a className="button button-dark header-contact" href={CALENDLY} target="_blank" rel="noreferrer">Book a call</a>
       </header>
 
       <main id="content">
+        {app ? <Study app={app}/> : <>
         <Hero />
         <Projects />
 
@@ -128,6 +157,7 @@ export default function App() {
           </div>
         </section>
 
+        </>}
         <section className="contact shell" id="contact" aria-labelledby="contact-title">
           <div>
             <h2 id="contact-title">Tell me about<br />your project</h2>
@@ -135,7 +165,7 @@ export default function App() {
           </div>
           <div className="contact-actions">
             <a className="button button-white" href={CALENDLY} target="_blank" rel="noreferrer">Book a 30-minute call</a>
-            <a className="button button-outline" href={PROJECT_EMAIL}>Email me</a>
+            <a className="button button-outline" href={PROJECT_EMAIL}>{EMAIL}</a>
             <a className="button button-outline" href={UPWORK} target="_blank" rel="noreferrer">Contact me on Upwork</a>
           </div>
         </section>
@@ -145,13 +175,13 @@ export default function App() {
         <div className="footer-brand">
           <Identity />
           <p>Mobile apps and web platforms</p>
-          <a className="footer-top" href="#top">Back to top</a>
+          <a className="footer-top" href="/#top">Back to top</a>
         </div>
         <nav className="footer-links" aria-labelledby="footer-explore">
           <h2 id="footer-explore">Explore</h2>
-          <a href="#projects">Selected work</a>
-          <a href="#services">Services</a>
-          <a href="#about">How I work</a>
+          <a href="/#projects">Selected work</a>
+          <a href="/#services">Services</a>
+          <a href="/#about">How I work</a>
         </nav>
         <nav className="footer-links" aria-labelledby="footer-contact">
           <h2 id="footer-contact">Contact</h2>

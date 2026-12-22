@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+
 import { projects, type Project } from './project-data'
 import appStoreBadge from './assets/app-store.svg'
 import googlePlayBadge from './assets/google-play.png'
 
-function ProjectLinks({ project }: { project: Project }) {
+export function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="project-links" role="group" aria-label={`${project.name} external links`}>
       {project.website && <a className="project-website" href={project.website} target="_blank" rel="noreferrer">Visit website</a>}
@@ -22,25 +22,7 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 export default function Projects() {
-  const [selected, setSelected] = useState<Project | null>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const featured = projects.find(project => project.caseStudy)
-
-  useEffect(() => {
-    if (!selected) return
-    const modal = dialog.current
-    if (!modal) return
-    modal.showModal()
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      modal.close()
-      document.body.style.overflow = previousOverflow
-    }
-  }, [selected])
-
-  if (projects.length === 0) return null
-
+  const featured = projects[0]
   return (
     <section className="projects shell" id="projects" aria-labelledby="projects-title">
       <div className="section-heading">
@@ -54,7 +36,7 @@ export default function Projects() {
             <p className="eyebrow">{featured.category}</p>
             <h3 id="featured-title">{featured.name}</h3>
             <p>{featured.summary}</p>
-            <button className="button button-dark" onClick={() => setSelected(featured)} aria-label={`Read the ${featured.name} case study`} aria-haspopup="dialog">Read the case study</button>
+            <a className="button button-dark" href={`/work/${featured.id}/`}>Explore the app ↗</a>
             <ProjectLinks project={featured} />
           </div>
           <div className="project-art featured-art">
@@ -81,61 +63,12 @@ export default function Projects() {
                 </div>
               </div>
               <p>{project.summary}</p>
-              <button className="text-button" onClick={() => setSelected(project)} aria-label={`View ${project.name} project details`} aria-haspopup="dialog">View project</button>
+              <a className="text-button" href={`/work/${project.id}/`}>Explore the app ↗</a>
               <ProjectLinks project={project} />
             </div>
           </article>
         ))}
       </div>
-      <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description" onClose={() => setSelected(null)} onClick={event => {
-        if (event.target !== event.currentTarget) return
-        const bounds = event.currentTarget.getBoundingClientRect()
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.currentTarget.close()
-      }}>
-        {selected && (
-          <div className="project-detail">
-            <button className="project-close" aria-label="Close project details" onClick={() => dialog.current?.close()} autoFocus>×</button>
-            <div className="project-detail-heading">
-              <img className="project-icon" src={selected.logo} alt="" width={56} height={56} />
-              <div>
-                <p className="eyebrow">{selected.category}</p>
-                <h3 id="project-dialog-title">{selected.name}</h3>
-              </div>
-            </div>
-            <p className="project-description" id="project-dialog-description">{selected.description}</p>
-            <dl className="project-contributions">
-              <div>
-                <dt>My role</dt>
-                <dd>{selected.role}</dd>
-              </div>
-              <div>
-                <dt>What I built</dt>
-                <dd>{selected.contribution}</dd>
-              </div>
-            </dl>
-            {selected.caseStudy && (
-              <div className="case-study">
-                <section>
-                  <h4>The challenge</h4>
-                  <p>{selected.caseStudy.challenge}</p>
-                </section>
-                <section>
-                  <h4>What changed</h4>
-                  <p>{selected.caseStudy.result}</p>
-                </section>
-              </div>
-            )}
-            <ProjectLinks project={selected} />
-            <ul className="project-gallery" aria-label={`${selected.name} screenshots`}>
-              {selected.screenshots.map(screenshot => (
-                <li key={screenshot.src}>
-                  <img src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </dialog>
     </section>
   )
 }
