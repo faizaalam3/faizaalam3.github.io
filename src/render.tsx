@@ -1,3 +1,4 @@
+import {resources} from './resources'
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { projects } from './project-data'
@@ -8,6 +9,7 @@ const routes = [
     title: 'Faiz Aalam | Flutter & Mobile App Developer in Pakistan',
     description: 'Explore iOS and Android apps and web portals by Faiz Aalam, a Flutter developer in Pakistan available for freelance projects and remote startup roles.',
   },
+  ...resources.map(resource=>({path:resource.path,title:resource.title,description:resource.description,resource})),
   ...projects.map(app => ({
     path: `/work/${app.id}/`,
     title: `${app.name} | ${app.category} app | Faiz Aalam`,

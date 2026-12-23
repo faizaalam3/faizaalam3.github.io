@@ -1,3 +1,5 @@
+import {resources} from './resources'
+import {ResourcePage} from './ResourcePage'
 import Showcase from './Showcase'
 import { Profile } from './Experience'
 import { useEffect, useState } from 'react'
@@ -41,7 +43,8 @@ function Preview({ app }: { app?: Project }) {
 }
 
 function Study({app}: {app: Project}) {
-  return <article className="hero shell study">
+  const service=resources.find(r=>r.kind==='service'&&r.project===app.id) ?? resources[0]
+  return <article className="shell"><div className="hero study">
     <div>
       <a className="eyebrow" href="/#projects">← Selected work</a>
       <h1>{app.name}</h1>
@@ -52,6 +55,12 @@ function Study({app}: {app: Project}) {
       <div className="actions"><a className="button button-dark" href="#contact">Discuss a similar project</a></div>
     </div>
     <Preview app={app}/>
+    </div>
+    <section className="decision">
+      <h2>{app.decision[0]}</h2>
+      <p>{app.decision[1]}</p>
+      <a className="say" href={service.path}>{service.label} →</a>
+    </section>
   </article>
 }
 
@@ -70,6 +79,7 @@ function Hero() {
 }
 
 export default function App({ path }: { path: string }) {
+  const resource=resources.find(item=>item.path===path)
   const app = projects.find(item => path === `/work/${item.id}/`)
   useEffect(() => {
     const sectionId = window.location.hash.slice(1)
@@ -83,14 +93,14 @@ export default function App({ path }: { path: string }) {
         <Identity />
         <nav aria-label="Primary">
           <a href="/#projects">Work</a>
-          <a href="/#contact">Contact</a>
+          <a href="#contact">Contact</a>
           <a href="/hire/">Hire me</a>
         </nav>
         <a className="button button-dark header-contact" href={CALENDLY} target="_blank" rel="noreferrer">Book a call</a>
       </header>
 
       <main id="content">
-        {path === '/hire/' ? <Profile/> : app ? <Study app={app}/> : <>
+        {resource ? <ResourcePage item={resource} email={EMAIL}/> : path === '/hire/' ? <Profile/> : app ? <Study app={app}/> : <>
         <Hero />
         <Projects />
         </>}
@@ -111,13 +121,13 @@ export default function App({ path }: { path: string }) {
         <div className="footer-brand">
           <Identity />
           <p>Mobile apps and web platforms</p>
-          <a className="footer-top" href="/#top">Back to top</a>
+          <a className="footer-top" href="#top">Back to top</a>
         </div>
         <nav className="footer-links" aria-labelledby="footer-explore">
           <h2 id="footer-explore">Explore</h2>
           <a href="/#projects">Selected work</a>
-          <a href="/#contact">Contact</a>
-          <a href="/hire/">Hiring</a>
+          <a href="#contact">Contact</a>
+          <a href="/hire/">Services &amp; guides</a>
         </nav>
         <nav className="footer-links" aria-labelledby="footer-contact">
           <h2 id="footer-contact">Contact</h2>

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/render.tsx --outDir node_modules/.portfolio && node generate.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:seo": "node check-seo.mjs",
+    "postbuild": "npm run check:seo"
   },
   "dependencies": {
     "@types/three": "^0.188.0",

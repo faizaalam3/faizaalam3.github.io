@@ -3,6 +3,7 @@ export type Project = {
   name: string
   category: string
   description: string
+  decision: [string, string]
   portal: string
   summary: string
   logo: string
@@ -21,6 +22,7 @@ export const projects: Project[] = [
   {
     id: 'snapbudd',
     name: 'SnapBudd',
+    decision: ['When a payment response goes missing', 'A merchant can lose the connection just as a payment completes. SnapBudd waits for a confirmed result and checks that the payment belongs to the right order and merchant before finalizing checkout. That keeps an uncertain payment from appearing as a confirmed delivery.'],
     category: 'Local delivery',
     summary: 'SnapBudd connects local shops, drivers and customers across Norway for local deliveries.',
     description: 'Shoppers can order from a nearby store or arrange pickup for something they’ve already bought. Drivers see their deliveries in a separate app.',
@@ -38,6 +40,7 @@ export const projects: Project[] = [
   {
     id: 'fomo',
     name: 'FOMO',
+    decision: ['When the map and calendar disagree', 'Imagine selecting a concert on the map and then changing the date to tomorrow. FOMO uses the same filtered events for the list and map. If the concert falls outside the new dates, its open map preview closes too.'],
     category: 'Event discovery',
     summary: 'A calendar and map for finding concerts, festivals and club nights across the northern Netherlands.',
     description: 'People can plan a night out by date, browse nearby venues on a map or filter events by music genre.',
@@ -55,6 +58,7 @@ export const projects: Project[] = [
   {
     id: 'lets-get-fit',
     name: 'Lets Get Fit',
+    decision: ['One workout, one completion', 'A member taps Save twice when the gym Wi-Fi drops. While the first request is pending, the app shares it between taps. A retry uses the same request ID so the server can recognize the workout and avoid counting it twice.'],
     category: 'Fitness and nutrition',
     summary: 'Home workouts, weekly training plans and recipes in one fitness membership.',
     description: 'Members can cast a workout from Android to a TV, track their streaks and choose recipes by calories and protein.',

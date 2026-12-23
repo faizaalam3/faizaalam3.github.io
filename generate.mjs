@@ -12,14 +12,18 @@ const person = {
   sameAs:['https://github.com/faizaalam3','https://www.linkedin.com/in/faiz3/','https://www.upwork.com/freelancers/~01d6b44b564552d6da']
 }
 
-function metadata({path,title,description,image,app}) {
+function metadata({path,title,description,image,app,resource}) {
   const url = host+path
-  const entity = app ? {
+  const guide = resource?.kind === 'guide'
+  const entity = guide ? {
+    '@type':'Article', headline:resource.heading, description, image:host+image,
+    author:{'@id':person['@id']}, mainEntityOfPage:url
+  } : app ? {
     '@type':'MobileApplication', name:app.name, description:app.summary,
     operatingSystem:'iOS, Android', screenshot:app.screenshots.map(shot=>host+shot.src),
     sameAs:[app.appStore,app.playStore].filter(Boolean)
-  } : path === '/hire/' ? {
-    '@type':'Service', serviceType:'Flutter mobile app and web portal development',
+  } : path === '/hire/' || resource?.kind === 'service' ? {
+    '@type':'Service', serviceType:resource?.label ?? 'Flutter mobile app and web portal development',
     provider:{'@id':person['@id']}, areaServed:'Worldwide'
   } : {'@id':person['@id']}
   const page = {
@@ -31,7 +35,7 @@ function metadata({path,title,description,image,app}) {
   return `<link rel="canonical" href="${url}">
     <meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(description)}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="${guide?'article':'website'}" >
     <meta name="twitter:card" content="${app?'summary':'summary_large_image'}">
     <meta property="og:site_name" content="Faiz Aalam">
     <meta property="og:url" content="${url}">
