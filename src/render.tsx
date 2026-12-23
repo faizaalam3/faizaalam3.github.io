@@ -2,22 +2,27 @@ import { renderToString } from 'react-dom/server'
 import App from './App'
 import { projects } from './project-data'
 
-export const pages = [undefined, ...projects].map(app => {
-  const path = app ? `/work/${app.id}/` : '/'
-  return {
-    path,
-    title: app ? `${app.name} | Flutter development by Faiz Aalam` : 'Faiz Aalam | Flutter & Mobile App Developer in Pakistan',
-    description: app?.summary ?? 'Try an interactive delivery demo and explore iOS and Android apps by Faiz Aalam, a Flutter developer in Pakistan available for freelance work and remote roles.',
-    image: (app ?? projects[0]).screenshots[0].src,
-    html: renderToString(<App path={path}/>)
-  }
-})
+const routes = [
+  {
+    path: '/',
+    title: 'Faiz Aalam | Flutter & Mobile App Developer in Pakistan',
+    description: 'Explore iOS and Android apps and web portals by Faiz Aalam, a Flutter developer in Pakistan available for freelance projects and remote startup roles.',
+  },
+  ...projects.map(app => ({
+    path: `/work/${app.id}/`,
+    title: `${app.name} | ${app.category} app | Faiz Aalam`,
+    description: `${app.summary} Explore the Flutter app and web portal.`,
+    app,
+  })),
+  {
+    path: '/hire/',
+    title: 'Hire a Remote Flutter Developer | Faiz Aalam',
+    description: 'Hire Faiz Aalam for Flutter development, iOS and Android releases, and web portals. See shipped apps and book a 30-minute call about your project or role.',
+  },
+]
 
-pages.push({
-  path:'/hire/',
-  title:'Hire Faiz Aalam | Remote Flutter & Mobile Software Engineer',
-  description:'Explore Flutter engineering decisions across delivery, fitness and event apps. See shipped work and discuss a remote role.',
-  image:'/engineering.jpg',
-  html: renderToString(<App path="/hire/"/>)
-})
-pages[0].image = '/engineering.jpg'
+export const pages = routes.map(route => ({
+  ...route,
+  image: 'app' in route ? route.app.screenshots[0].src : '/engineering.jpg',
+  html: renderToString(<App path={route.path}/>),
+}))

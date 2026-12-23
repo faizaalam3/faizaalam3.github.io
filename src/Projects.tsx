@@ -27,21 +27,21 @@ export default function Projects() {
     <section className="projects shell" id="projects" aria-labelledby="projects-title">
       <div className="section-heading">
         <h2 id="projects-title">Selected work</h2>
-        <p>See what I contributed to each app and try the products for yourself.</p>
+
       </div>
-      {featured?.caseStudy && (
+      {featured && (
         <article className="featured-project" aria-labelledby="featured-title">
           <div className="featured-copy">
             <img className="project-icon" src={featured.logo} alt="" width={48} height={48} loading="lazy" />
             <p className="eyebrow">{featured.category}</p>
             <h3 id="featured-title">{featured.name}</h3>
             <p>{featured.summary}</p>
-            <a className="button button-dark" href={`/work/${featured.id}/`}>Explore the app ↗</a>
+            <a className="button button-dark" href={`/work/${featured.id}/`}>Explore {featured.name} ↗</a>
             <ProjectLinks project={featured} />
           </div>
           <div className="project-art featured-art">
             {[featured.screenshots[1], featured.screenshots[0]].map(screenshot => (
-              <img key={screenshot.src} src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" />
+              <span className="iphone" key={screenshot.src}><img src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" /></span>
             ))}
           </div>
         </article>
@@ -51,7 +51,7 @@ export default function Projects() {
           <article className="project-card" key={project.id} data-project={project.id}>
             <div className="project-art">
               {project.screenshots.slice(0, 2).map(screenshot => (
-                <img key={screenshot.src} src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" />
+                <span className="iphone" key={screenshot.src}><img src={screenshot.src} alt={screenshot.alt} loading="lazy" decoding="async" /></span>
               ))}
             </div>
             <div className="project-card-body">
@@ -63,7 +63,7 @@ export default function Projects() {
                 </div>
               </div>
               <p>{project.summary}</p>
-              <a className="text-button" href={`/work/${project.id}/`}>Explore the app ↗</a>
+              <a className="text-button" href={`/work/${project.id}/`}>Explore {project.name} ↗</a>
               <ProjectLinks project={project} />
             </div>
           </article>
