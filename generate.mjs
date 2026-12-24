@@ -32,8 +32,7 @@ function metadata({path,title,description,image,app,resource}) {
     isPartOf:{'@id':site['@id']}, author:{'@id':person['@id']}, mainEntity:entity
   }
   const schema = {'@context':'https://schema.org','@graph':[site,person,page]}
-  return `<link rel="canonical" href="${url}">
-    <meta property="og:title" content="${escape(title)}">
+  return `<meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(description)}">
     <meta property="og:type" content="${guide?'article':'website'}" >
     <meta name="twitter:card" content="${app?'summary':'summary_large_image'}">
@@ -48,6 +47,7 @@ for (const page of pages) {
   const dir = 'dist'+page.path
   await mkdir(dir,{recursive:true})
   const output = template
+    .replace(/<link rel="canonical"[^>]*>/,()=>`<link rel="canonical" href="${host+page.path}">`)
     .replace(/<title>.*?<\/title>/,()=>`<title>${escape(page.title)}</title>${metadata(page)}`)
     .replace(/<meta name="description".*?>/,()=>`<meta name="description" content="${escape(page.description)}">`)
     .replace('<div id="root"></div>',()=>`<div id="root">${page.html}</div>`)
